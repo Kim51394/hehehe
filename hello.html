@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: pink;
+      overflow: hidden;
+      animation: flash 1s infinite;
+    }
+
+    @keyframes flash {
+      0% { background-color: #ffb6c1; }
+      50% { background-color: #ff69b4; }
+      100% { background-color: #ffb6c1; }
+    }
+
+    .box {
+      text-align: center;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5a8c95e9df.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="box" id="content">
+    <h1 id="question">Reiza, will you be my Valentine? 💘</h1>
+    <button class="yes" onclick="sayYes()">Yes</button>
+    <button class="no" id="noBtn" onclick="handleNo()">No</button>
+  </div>
+
+  <script>
+    let noClickCount = 0;
+    const noMessages = [
+      "weh?",
+      "sure ka haw?",
+      "sige na please",
+      "last na talaga 😭",
+      "grabe sha oh!!!"
+    ];
+
+    function handleNo() {
+      const btn = document.getElementById("noBtn");
+      btn.innerText = noMessages[Math.min(noClickCount, noMessages.length - 1)];
+      noClickCount++;
+    }
+
+    function sayYes() {
+      document.body.style.animation = "none";
+      document.body.style.background = "#ff4d6d";
+      document.getElementById("content").innerHTML = `
+        <h1>I love you ❤️</h1>
+        <img src="https://c.tenor.com/SYDfglE66zQAAAAM/sweet-kitty.gif" alt="Sweet kitty" style="width:260px; margin-top:15px; border-radius:12px;" />
+        <p>You just made my heart very happy 🥹</p>
+      `;
+      document.getElementById("music").play();
+      createHearts();
+    }
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
